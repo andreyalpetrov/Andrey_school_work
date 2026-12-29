@@ -33,6 +33,24 @@ print(m)
 
 
 
+# ==============================
+
+
+from re import *
+
+s = open('okyVgRPB3.txt').readline()
+m = 0
+p = r'(DBAC)+(DBA|DB|D){0,1}'
+
+for i in finditer(p,s):
+    if len(i.group())>m:
+        m = len(i.group())
+        print(i.group())
+
+print(m)
+
+
+
 # ==================================
 # арифметич. выражение
 
@@ -45,3 +63,25 @@ m = 0
 for i in finditer('[789][0789]*([-*][789][0789]*)+', s):
     m = max(m, len(i.group()))
 print(m)
+
+
+# ============================
+
+import re
+
+s = open('PHOTO/13.txt').read()
+
+best = 0
+for part in re.findall(r'\d+', s):
+    a = [int(c) for c in part]
+    left = 0
+    total = 0
+    for right in range(len(a)):
+        total += a[right]
+        while total > 200:
+            total -= a[left]
+            left += 1
+        if right - left + 1 > best:
+            best = right - left + 1
+
+print(best)

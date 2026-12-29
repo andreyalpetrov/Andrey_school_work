@@ -11,6 +11,37 @@ for l in range(len(s)):
 print(m)
 
 # ====================================
+
+
+s = open('24.txt').readline()
+
+s = s.replace('BC', 'B C').split()
+m = 10**10
+for i in range(1, len(s)-2999):
+    k = ''.join(s[i:i+2999])
+    if k.count('BC')==2998:
+        m = min(m, len(k)+2)
+print(m)
+
+m = 10**10
+l = 0
+bc = 0
+for r in range(1, len(s)):
+    if s[r-1]+s[r] == 'BC':
+        bc += 1
+    while bc >=3000:
+        if s[l]+s[l+1]=='BC':
+            bc -= 1
+        l+=1
+        if bc == 3000:
+            m = min(m, r-l+1)
+print(m)
+
+
+
+# ====================================
+
+
 # не доконца решен, чёто надо после if прописать
 s = open('24-263.txt').readline()
 m = 3000
